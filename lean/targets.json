@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-194340-1E64-LiuDeBrotaFewerEffectsOrthogonality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Liu and DeBrota conjecture that for every pair of positive integers $n<d$ and every POVM $F$ with exactly $n$ nonzero effects on $\\mathbb{C}^d$, the constructed POVM $E^{(n,d)}$ satisfies\n$$\nO(E^{(n,d)})\\le O(F).\n$$",
+          "title": "Liu–DeBrota Conjecture 2 on minimal orthogonality of POVMs with fewer effects than the dimension",
+          "value": "The conjecture tests whether a specific decomposition into mutually orthogonal projectors optimizes the orthogonality term in the measurement disturbance decomposition when the number of effects is below the dimension. Resolving it determines whether this proposed rank allocation is globally optimal among all measurements of the given size."
+        },
+        "zh": {
+          "statement": "Liu 和 DeBrota 猜想，对于任意正整数 $n<d$，以及 $\\mathbb{C}^d$ 上任意恰有 $n$ 个非零效应的 POVM $F$，上述构造的 POVM $E^{(n,d)}$ 均满足\n$$\nO(E^{(n,d)})\\le O(F).\n$$",
+          "title": "Liu–DeBrota 猜想 2：效应数少于维数的 POVM 的最小正交性",
+          "value": "这一猜想考察效应数少于维数时，指定的相互正交投影分解能否使测量扰动分解中的正交性项达到最小。回答它即可确定所提出的秩分配在给定效应数的所有测量中是否全局最优。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yizhou Liu",
+          "John B. DeBrota"
+        ],
+        "locator": "arXiv:2105.02074v2, Appendix C.1 (“Fewer effects”), Conjecture 2, p. 8, equations (C1)–(C2). The objective is defined in Section IV, equations (19)–(20), p. 4.",
+        "path": "README.md",
+        "prior_credit": "Liu and DeBrota posed this conjecture and specified the construction in Appendix C.1, with the Gram matrix in equation (C2). TrureTuring later formalized a refutation in D5.S3.Quantum.Measurements.FewerEffectsOrthogonalityRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "056ba4148efddd54bf784b1776a362b6d18c8cb6",
+        "sha256": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760"
+      },
+      "state": "preparing",
+      "target_digest": "779a3594c239e73bfe604ad20d9c12f1c28a46fce8f981f90f976bba4f89346a"
+    }
+  }
 }
