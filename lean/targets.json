@@ -24,6 +24,30 @@
           "value": "这一猜想考察效应数少于维数时，指定的相互正交投影分解能否使测量扰动分解中的正交性项达到最小。回答它即可确定所提出的秩分配在给定效应数的所有测量中是否全局最优。"
         }
       },
+      "review": {
+        "boundary_cases": "The admissible range includes n = 1, when the sole block is the whole space. Remainder b = 0 gives equal blocks. The inequality n < d excludes n = d.",
+        "correspondence": {
+          "conclusion": "The value of the constructed POVM is at most the value of every family satisfying the hypotheses in the same dimension with the same number of effects.",
+          "correspondence": "Lean uses Fin n outcomes and Fin d coordinates. The matrix functional calculus root and trace implement equation (19), and the finite sum of Complex.normSq implements equation (20).",
+          "definitions": "Section I specifies the positive operator-valued measure and positive square root. Equations (19) and (20) define the Gram matrix and squared Frobenius objective. Equations (C1) and (C2) fix the projector construction.",
+          "hypotheses": "The natural numbers satisfy 0 < n < d. Each of the n effects is a nonzero positive semidefinite complex d by d matrix, and their finite sum is the d by d identity.",
+          "reviewer": "site-review-OzSnLEF0Z_W8uFPH0GjUiR1RQRLN4eNMkehzurvUDCM",
+          "scope": "The frozen target records the proposed minimizer in Appendix C.1 alone. The later formal refutation settles that comparison, while Appendix C asks a broader classification question about all minimizers.",
+          "source_statement": "Appendix C.1, p. 8, Conjecture 2 asserts that the proposed POVM has minimal orthogonality among POVMs with the same number of nonvanishing effects in the fewer-effects range."
+        },
+        "dependencies": "The frozen file imports Mathlib for complex matrices, their order and functional calculus, and finite sums. The separate disproof imports the pinned TrureTuring theorem.",
+        "domains": "The ambient complex Hilbert space is represented in an orthonormal basis by its d by d complex matrices. Families are indexed by Fin n and the objective takes real values.",
+        "evidence": {
+          "audit_sha256": "c5dbd10e6f9abc4ed17f8f8b03b5802ee0b1063504d4b9d8deaf8ffe66ab128c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "442e7e711356acde5ab466066fed33da6865ff62919952f9f21e1e5c52d1bc93"
+        },
+        "nonvacuity": "For every permitted n,d the projector blocks have positive lengths and partition all d coordinates, so they supply a normalized POVM with exactly n nonzero effects.",
+        "preparer": "site-publication-056ba4148efddd54bf784b1776a362b6d18c8cb6",
+        "reviewer": "site-review-OzSnLEF0Z_W8uFPH0GjUiR1RQRLN4eNMkehzurvUDCM",
+        "source_sha256": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760",
+        "target_digest": "779a3594c239e73bfe604ad20d9c12f1c28a46fce8f981f90f976bba4f89346a"
+      },
       "source": {
         "authors": [
           "Yizhou Liu",
@@ -35,7 +59,7 @@
         "revision": "056ba4148efddd54bf784b1776a362b6d18c8cb6",
         "sha256": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "779a3594c239e73bfe604ad20d9c12f1c28a46fce8f981f90f976bba4f89346a"
     }
   }

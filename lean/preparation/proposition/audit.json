@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair n = 1 and d = 2 is allowed. The pairs with n = 0 or n = d fail the stated dimension premises.",
+      "clause": "dimensions-and-quantifiers",
+      "conclusion": "The minimality inequality is required separately for every allowed ordered pair of dimensions and every admissible family.",
+      "definitions": "An index in Fin n represents one effect, and each effect is a complex square matrix indexed by Fin d.",
+      "dependencies": "The binders use natural numbers, finite index types and complex matrices. The predicate IsPOVMWith supplies admissibility.",
+      "hypotheses": "The natural-number premises 0 < n and n < d force d to be positive and impose exactly the fewer-effects range.",
+      "nonvacuity": "For every allowed pair, the positive-rank coordinate projectors in (C1)–(C2) give at least one admissible family.",
+      "quantifiers": "The target binds n and d universally, then binds every family f of the prescribed size and dimension.",
+      "scope_and_credit": "Liu and DeBrota specify the fewer-effects range in Appendix C.1, p. 8. Lean makes the ambient dimension and its quantification explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero effect is excluded. Equal nonzero effects at different outcome indices remain allowed by the original POVM definition.",
+      "clause": "admissible-effect-families",
+      "conclusion": "The implication compares with every indexed family satisfying these conditions, including general nonprojective POVMs.",
+      "definitions": "PosSemidef expresses positivity of complex Hermitian matrices, and 1 here is the d by d identity matrix.",
+      "dependencies": "Mathlib supplies matrix positive semidefiniteness, the finite sum over Fin n and the identity matrix in the typed equation.",
+      "hypotheses": "Every effect is positive semidefinite and nonzero, and the effects sum to the identity operator on the underlying space.",
+      "nonvacuity": "For an allowed dimension pair, n copies of the positive scalar multiple I_d/n constitute another admissible family.",
+      "quantifiers": "The finite family has n indices and the positivity and nonzero conditions apply to every effect in that family.",
+      "scope_and_credit": "Section I, p. 1, gives the POVM normalization and positivity. Conjecture 2, p. 8, adds the nonvanishing effect count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = j the value is the trace of the effect. For disjoint projectors the off-diagonal Gram entries vanish.",
+      "clause": "square-root-gram",
+      "conclusion": "The result is an n by n Gram matrix with entries equal to equation (19), including diagonal entries.",
+      "definitions": "Each root is the positive semidefinite matrix square root. Taking the trace of the product gives the Hilbert–Schmidt pairing of those roots.",
+      "dependencies": "Matrix.trace, matrix multiplication and CFC.sqrt in Mathlib provide the operators used in the frozen Gram definition.",
+      "hypotheses": "Positive semidefiniteness of the effects ensures that the continuous functional calculus root has the square-root meaning used in Section I.",
+      "nonvacuity": "At n = 1 the sole effect is the identity and its square-root Gram has the single entry d, so the definition still gives an observable value.",
+      "quantifiers": "The Gram definition assigns an entry to each ordered pair of effect indices i and j in Fin n.",
+      "scope_and_credit": "Liu and DeBrota define this Gram matrix in Section IV, equation (19), and the root convention below equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identity Gram matrix gives zero. A diagonal Gram matrix can give a positive value when an entry differs from one.",
+      "clause": "squared-frobenius-objective",
+      "conclusion": "The real value equals the squared Frobenius distance in equation (20). The trace-of-the-square form agrees because this Gram matrix is Hermitian.",
+      "definitions": "Complex.normSq gives the square of the modulus of an entry, and the matrix 1 has the Kronecker delta as its entries.",
+      "dependencies": "The definition uses the frozen Gram function, pointwise matrix subtraction, finite double summation and Mathlib complex squared modulus.",
+      "hypotheses": "The input is the square-root Gram matrix of the specified family, with the identity of the same size used as the reference.",
+      "nonvacuity": "For a single effect I_d in dimension d > 1, the one diagonal entry gives the positive value (d − 1) squared.",
+      "quantifiers": "The objective sums over every row and column of the n by n Gram matrix, including each diagonal coordinate.",
+      "scope_and_credit": "Section IV, p. 4, equation (20), supplies the objective. The frozen target writes its entrywise squared-norm expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n = 1 there is only the identity projector, and if b = 0 all n blocks have the same size a.",
+      "clause": "coordinate-projector-construction",
+      "conclusion": "These projectors cover all d coordinates exactly once and give the Gram entries a repeated n − 1 times followed by a + b.",
+      "definitions": "With a = d / n in natural numbers, the nonfinal intervals run from i times a to (i + 1) times a, with the upper endpoint excluded.",
+      "dependencies": "The fixed coordinate basis represents an arbitrary orthonormal basis because simultaneous unitary conjugation preserves the Gram entries.",
+      "hypotheses": "The condition 0 < n < d makes a at least one. The last interval ends at d, so its length is d − (n − 1)a = a + b.",
+      "nonvacuity": "Every interval has positive length and provides a nonzero effect. Their identity sum gives a competitor family for every allowed pair.",
+      "quantifiers": "For each admissible pair n,d and each effect index i, the definition assigns one zero-or-one entry to each coordinate k.",
+      "scope_and_credit": "Appendix C.1 gives diagonal projectors in (C1). Its one-based phrase i < n − 1 is resolved by (C2) and the explicit d = 3, n = 2 example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is permitted. In particular, choosing the admissible constructed family as f gives equality, including at n = 1.",
+      "clause": "universal-minimality",
+      "conclusion": "The real inequality places the constructed value on the smaller-or-equal side, exactly the direction of the source minimality claim.",
+      "definitions": "The left side applies orthogonality to the coordinate construction, and the right side applies the identical objective to f.",
+      "dependencies": "The inequality uses the previous dimension binders, IsPOVMWith, construction and orthogonality. The target itself imports Mathlib.",
+      "hypotheses": "The comparison assumes the positivity, nonvanishing and normalization of f after the stated dimension premises.",
+      "nonvacuity": "The fixed upstream result exhibits one admissible competitor with n = 4 and d = 10 and objective 10 against the constructed value 12.",
+      "quantifiers": "For each dimension pair the same constructed family is compared to every admissible POVM f in the target domain.",
+      "scope_and_credit": "Liu and DeBrota proposed this claim in Conjecture 2. The subsequent TrureTuring result refutes the same universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "442e7e711356acde5ab466066fed33da6865ff62919952f9f21e1e5c52d1bc93",
+  "repository": "lean4human/L4H-20261209-194340-1E64-LiuDeBrotaFewerEffectsOrthogonality",
+  "reviewer_operation": "site-review-OzSnLEF0Z_W8uFPH0GjUiR1RQRLN4eNMkehzurvUDCM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Six clauses cover the complete assertion in Appendix C.1, Conjecture 2, and its definitions from Section I, equations (19) and (20), and equations (C1) and (C2). The frozen README and Target preserve the dimension and family quantifiers, all admissibility conditions, both the Gram and objective, the complete block construction, and the direction of the inequality. The construction follows the displayed Gram matrix and the worked example, which agree on the count of nonfinal blocks. The other conjectures and the general minimizer question have separate locations in the same paper.",
+  "source_digest": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every pair of positive integers $n<d$ and every POVM $F$ with exactly $n$ nonzero effects on $\\mathbb{C}^d$",
+      "id": "dimensions-and-quantifiers",
+      "lean_fragment": "∀ n d : ℕ, 0 < n → n < d →\n    ∀ f : Fin n → Matrix (Fin d) (Fin d) ℂ,\n      LiuDeBrotaFewerEffects.IsPOVMWith n d f →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an indexed family $F=(F_i)_{i=1}^n$ of nonzero positive semidefinite complex $d\\times d$ matrices with $\\sum_{i=1}^n F_i=I_d$.",
+      "id": "admissible-effect-families",
+      "lean_fragment": "(∀ i, (f i).PosSemidef ∧ f i ≠ 0) ∧ ∑ i, f i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S(F)$ for the Gram matrix of the positive semidefinite square roots of the effects, and define the orthogonality measure\n$$\nS(F)_{ij}=\\operatorname{tr}(\\sqrt{F_i}\\sqrt{F_j}),\\qquad",
+      "id": "square-root-gram",
+      "lean_fragment": "fun i j => Matrix.trace (CFC.sqrt (f i) * CFC.sqrt (f j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "O(F)=\\|S(F)-I_n\\|_F^2=\\sum_{i,j=1}^n |S(F)_{ij}-\\delta_{ij}|^2.",
+      "id": "squared-frobenius-objective",
+      "lean_fragment": "∑ i, ∑ j, Complex.normSq ((LiuDeBrotaFewerEffects.gram f - 1) i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d=an+b$, where $a=\\lfloor d/n\\rfloor$ and $0\\le b<n$. Fix an orthonormal basis of $\\mathbb{C}^d$, and let $E^{(n,d)}$ consist of the coordinate projectors onto consecutive disjoint blocks in that basis. The first $n-1$ blocks have size $a$, and the last block has size $a+b$. This is the construction specified by the Gram matrix $\\operatorname{diag}(a,\\ldots,a,a+b)$ in equation (C2).",
+      "id": "coordinate-projector-construction",
+      "lean_fragment": "fun i => Matrix.diagonal fun k =>\n    if i.val * (d / n) ≤ k.val ∧\n        k.val < (if i.val < n - 1 then (i.val + 1) * (d / n) else d)\n    then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the constructed POVM $E^{(n,d)}$ satisfies\n$$\nO(E^{(n,d)})\\le O(F).\n$$",
+      "id": "universal-minimality",
+      "lean_fragment": "LiuDeBrotaFewerEffects.IsPOVMWith n d f →\n        LiuDeBrotaFewerEffects.orthogonality\n          (LiuDeBrotaFewerEffects.construction n d) ≤\n        LiuDeBrotaFewerEffects.orthogonality f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-056ba4148efddd54bf784b1776a362b6d18c8cb6",
+  "reading": {
+    "en": {
+      "contribution": "The target states the unqualified comparison in Conjecture 2 for every admissible size and dimension and every POVM of that size. It specifies the proposed construction through the block sizes given by equation (C2).",
+      "credit": "Yizhou Liu and John B. DeBrota stated Conjecture 2 in Appendix C.1 of arXiv:2105.02074v2. TrureTuring later supplied the formal refutation in FewerEffectsOrthogonalityRefutation.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The orthogonality term in the measurement-disturbance decomposition measures the distance of the square-root Gram matrix from the identity. When the number of outcomes is below the dimension, orthogonal projectors can still have differing ranks and nonunit diagonal Gram entries.",
+      "statement": "Liu and DeBrota conjecture that for every pair of positive integers $n<d$ and every POVM $F$ with exactly $n$ nonzero effects on $\\mathbb{C}^d$, the constructed POVM $E^{(n,d)}$ satisfies\n$$\nO(E^{(n,d)})\\le O(F).\n$$",
+      "title": "Liu–DeBrota Conjecture 2 on minimal orthogonality of POVMs with fewer effects than the dimension"
+    },
+    "zh": {
+      "contribution": "固定命题逐一量化效应数、维数和合格的 POVM，并以式 (C2) 给出的投影块大小确定左侧待比较的构造，完整保留猜想 2 的最小性断言。",
+      "credit": "Yizhou Liu 和 John B. DeBrota 在 arXiv:2105.02074v2 附录 C.1 提出猜想 2。后续形式化否证见 TrureTuring 固定提交 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 中的 FewerEffectsOrthogonalityRefutation.result。",
+      "motivation": "论文以各效应平方根的 Gram 矩阵到单位矩阵的 Frobenius 距离平方衡量正交性。效应数少于维数时，正交投影的秩仍会影响 Gram 矩阵的对角元，因而会影响这一度量。",
+      "statement": "Liu 和 DeBrota 猜想，对于任意正整数 $n<d$，以及 $\\mathbb{C}^d$ 上任意恰有 $n$ 个非零效应的 POVM $F$，上述构造的 POVM $E^{(n,d)}$ 均满足\n$$\nO(E^{(n,d)})\\le O(F).\n$$",
+      "title": "Liu–DeBrota 猜想 2：效应数少于维数的 POVM 的最小正交性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-194340-1E64-LiuDeBrotaFewerEffectsOrthogonality",
+  "review_scope": {
+    "boundary_cases": "The admissible range includes n = 1, when the sole block is the whole space. Remainder b = 0 gives equal blocks. The inequality n < d excludes n = d.",
+    "correspondence": {
+      "conclusion": "The value of the constructed POVM is at most the value of every family satisfying the hypotheses in the same dimension with the same number of effects.",
+      "correspondence": "Lean uses Fin n outcomes and Fin d coordinates. The matrix functional calculus root and trace implement equation (19), and the finite sum of Complex.normSq implements equation (20).",
+      "definitions": "Section I specifies the positive operator-valued measure and positive square root. Equations (19) and (20) define the Gram matrix and squared Frobenius objective. Equations (C1) and (C2) fix the projector construction.",
+      "hypotheses": "The natural numbers satisfy 0 < n < d. Each of the n effects is a nonzero positive semidefinite complex d by d matrix, and their finite sum is the d by d identity.",
+      "reviewer": "site-review-OzSnLEF0Z_W8uFPH0GjUiR1RQRLN4eNMkehzurvUDCM",
+      "scope": "The frozen target records the proposed minimizer in Appendix C.1 alone. The later formal refutation settles that comparison, while Appendix C asks a broader classification question about all minimizers.",
+      "source_statement": "Appendix C.1, p. 8, Conjecture 2 asserts that the proposed POVM has minimal orthogonality among POVMs with the same number of nonvanishing effects in the fewer-effects range."
+    },
+    "dependencies": "The frozen file imports Mathlib for complex matrices, their order and functional calculus, and finite sums. The separate disproof imports the pinned TrureTuring theorem.",
+    "domains": "The ambient complex Hilbert space is represented in an orthonormal basis by its d by d complex matrices. Families are indexed by Fin n and the objective takes real values.",
+    "nonvacuity": "For every permitted n,d the projector blocks have positive lengths and partition all d coordinates, so they supply a normalized POVM with exactly n nonzero effects.",
+    "preparer": "site-publication-056ba4148efddd54bf784b1776a362b6d18c8cb6",
+    "reviewer": "site-review-OzSnLEF0Z_W8uFPH0GjUiR1RQRLN4eNMkehzurvUDCM",
+    "source_sha256": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760",
+    "target_digest": "779a3594c239e73bfe604ad20d9c12f1c28a46fce8f981f90f976bba4f89346a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yizhou Liu",
+      "John B. DeBrota"
+    ],
+    "locator": "arXiv:2105.02074v2, Appendix C.1 (“Fewer effects”), Conjecture 2, p. 8, equations (C1)–(C2). The objective is defined in Section IV, equations (19)–(20), p. 4.",
+    "path": "README.md",
+    "prior_credit": "Liu and DeBrota posed this conjecture and specified the construction in Appendix C.1, with the Gram matrix in equation (C2). TrureTuring later formalized a refutation in D5.S3.Quantum.Measurements.FewerEffectsOrthogonalityRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "056ba4148efddd54bf784b1776a362b6d18c8cb6",
+    "sha256": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760"
+  },
+  "source_digest": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760",
+  "sources": {
+    "README.md": {
+      "sha256": "053704535a02241ea6a6d376008cde28628dc1cdb3036eee8ec5f5a722dfd760"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Gram matrix of the positive square roots of the effects, from equation (19). -/\nnoncomputable def LiuDeBrotaFewerEffects.gram {n d : ℕ}\n    (f : Fin n → Matrix (Fin d) (Fin d) ℂ) : Matrix (Fin n) (Fin n) ℂ :=\n  fun i j => Matrix.trace (CFC.sqrt (f i) * CFC.sqrt (f j))\n\n/-- The squared Frobenius distance from the identity, from equation (20). -/\nnoncomputable def LiuDeBrotaFewerEffects.orthogonality {n d : ℕ}\n    (f : Fin n → Matrix (Fin d) (Fin d) ℂ) : ℝ :=\n  ∑ i, ∑ j, Complex.normSq ((LiuDeBrotaFewerEffects.gram f - 1) i j)\n\n/-- Exactly n indexed nonzero positive semidefinite effects summing to the identity. -/\ndef LiuDeBrotaFewerEffects.IsPOVMWith (n d : ℕ)\n    (f : Fin n → Matrix (Fin d) (Fin d) ℂ) : Prop :=\n  (∀ i, (f i).PosSemidef ∧ f i ≠ 0) ∧ ∑ i, f i = 1\n\n/-- The disjoint coordinate projectors in (C1)–(C2).\nThe first n - 1 blocks have size d / n and the last contains the remaining coordinates. -/\nnoncomputable def LiuDeBrotaFewerEffects.construction (n d : ℕ) :\n    Fin n → Matrix (Fin d) (Fin d) ℂ :=\n  fun i => Matrix.diagonal fun k =>\n    if i.val * (d / n) ≤ k.val ∧\n        k.val < (if i.val < n - 1 then (i.val + 1) * (d / n) else d)\n    then 1 else 0\n\n/-- Liu–DeBrota, arXiv:2105.02074v2, Appendix C.1, Conjecture 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 0 < n → n < d →\n    ∀ f : Fin n → Matrix (Fin d) (Fin d) ℂ,\n      LiuDeBrotaFewerEffects.IsPOVMWith n d f →\n        LiuDeBrotaFewerEffects.orthogonality\n          (LiuDeBrotaFewerEffects.construction n d) ≤\n        LiuDeBrotaFewerEffects.orthogonality f\n",
+    "state": "preparing",
+    "target_digest": "779a3594c239e73bfe604ad20d9c12f1c28a46fce8f981f90f976bba4f89346a"
+  },
+  "target_id": "proposition"
+}
